@@ -50,8 +50,10 @@ Table Name | GTFS spec | Status | Notes
 [lines.txt](#linestxt) | Experimental | Included | Groups similar routes (such as those which serve the same trunk corridor or bus terminal) for the purpose of customer display.
 [linked_datasets.txt](#linked_datasetstxt) | Experimental | Included | URLs to linked GTFS-realtime datasets: Trip Updates, Vehicle Positions and Service Alerts.
 [multi_route_trips.txt](#multi_route_tripstxt) | Experimental | Included | For trips that travel on more than one route, this file identifies additional routes with which the trip should be associated.
+[networks.txt](#networkstxt) | Optional | Included | Text descriptions of fare networks.
 [pathways.txt](#pathwaystxt) | Optional | Included | Information, including travel times and lengths, about paths within and out of parent stations, including paths between platforms and to/from station entrances.
 [routes.txt](#routestxt) | Required | Included |
+[route_networks.txt](#route_networkstxt) | Optional | Included | Assignments of routes to fare networks.
 [route_patterns.txt](#route_patternstxt) | Experimental | Included | Information about the different variations of service that may be run within a single `route_id`, including when and how often they are operated.
 [shapes.txt](#shapestxt) | Optional | Included |
 [stops.txt](#stopstxt) | Required | Included |
@@ -314,6 +316,13 @@ Field Name | GTFS spec | Status | Notes
 added_route_id | Experimental | Included | An additional `route_id` associated with the given `trip_id`. Can appear repeatedly if more than one trip is added to it.
 trip_id | Experimental | Included | The `trip_id` of the trip which has the additional route associated with it. Can appear repeatedly if it is being added to more than one route.
 
+## networks.txt
+
+Field Name | GTFS spec | Status |  Notes
+---------- | --------- | ------ | --------
+network_id | Required | Included |
+network_name | Optional | Included |
+
 ## pathways.txt
 
 Describes the various pedestrian paths of travel within and around a station. [Learn more about pathways in GTFS.](https://github.com/google/transit/pull/143)
@@ -356,7 +365,13 @@ route_text_color | Optional | Included (some records) |
 route_sort_order | Optional | Included | Integer value that can be used for ordering routes in a way that is ideal for presentation to customers.
 line_id | Experimental | Included (some records) | References `line_id` values from [lines.txt](#linestxt). Indicates in which grouping of routes this route belongs, if any. For example, `route_id` `62` may have a `line_id` value of `line-6276`. Note that groupings are subject to change without notice.
 listed_route | Experimental | Included (some records) | Indicates whether route should be included in a public-facing list of all routes. This is useful for determining which routes which should not be shown by themselves, but rather part of another route. Most uses of this field should incorporate data from [multi_route_trips.txt](#multi_route_tripstxt). The following values are valid:<ul><li>`0` (or empty): Route should be included in a list of routes.</li><li>`1`: Route should not be included in a public-facing list of routes.</li></ul>For example, in the future, service for route "450W" trips may appear under a `route_id` of `450W`, but with a `listed_route` value of `1`, and all of the route's trips included in [multi_route_trips.txt](#multi_route_tripstxt) to be displayed together with `route_id` `450`.
-network_id | Optional | Included | For use with [fare_leg_rules.txt](#fare_leg_rulestxt).
+
+## route_networks.txt
+
+Field Name | GTFS spec | Status |  Notes
+---------- | --------- | ------ | --------
+route_id | Required | Included (persistent) |
+network_id | Required | Included | For use with [fare_leg_rules.txt](#fare_leg_rulestxt).
 
 ## route_patterns.txt
 
